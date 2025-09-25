@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employees List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>                        
+      </button>
+      <a class="navbar-brand" href="#">  
+        <img class="logo-img" src="images/logo-4.png" /> <span class="edb-logo-text">EDB</span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+    
+      <ul class="nav navbar-nav navbar-right">
+         <li><a href="index.html">Home</a></li>
+        <li class="active"><a href="employees.html">Employees List</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mb-100">
+  <h3 class="emp-list-title">Employees List 
+  <span class="right-btn-group">
+  <button onclick="openQueryBuilder()" class="search-btn btn btn-default">Search</button>
+  <button class="btn btn-default" onclick="clearFilter()">Clear Filter</button>
+  </span>
+
+  </h3>
+  <div class="tableWrapper">
+  <table id="empTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>FirstName</th>
+        <th>LastName</th>
+        <th>Title</th>
+        <th>FullName</th>
+        <th>Email</th>
+        <th>Position</th>
+        <th>DOB</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Edit</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  </div>
+
+  <!-- Update Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h3 class="edit-emp-title">Edit Employee Id: <span id="currentEmpId"></span></h3>
+      <form id="editForm">
+         <input type="hidden" name="editId" id="editId">
+
+         <div class="form-group">
+           <label class="sr-only" for="editFirstname">First Name:</label>
+           <div class="col-sm-6">
+               <input type="text" class="form-control" id="editFirstname"  name="editFirstname">
+                 <span class="help-block"></span>
+            </div>
+            <label class="sr-only" for="editLastname">Last Name:</label>
+            <div class="col-sm-6">          
+                <input type="text" class="form-control" id="editLastname"  name="editLastname">
+                  <span class="help-block"></span>
+            </div>
+
+       </div>
+
+     <div class="form-group">
+
+      <label class="sr-only" for="editTitle">Title:</label>
+      
+      <div class="col-sm-4">
+        
+      <select class="form-control" id="editTitle" name="editTitle">
+        <option>Mr.</option>
+        <option>Mrs.</option>
+        <option>Miss.</option>
+    
+      </select>
+      <span class="help-block"></span>
+      </div>
+
+      <label class="sr-only" for="editFullname">Full Name:</label>
+      <div class="col-sm-8">          
+        <input type="text" class="form-control" id="editFullname" name="editFullname">
+          <span class="help-block"></span>
+      </div>
+
+    </div>
+
+     <div class="form-group">
+
+      <label class="sr-only" for="editEmail">Email:</label>
+      <div class="col-sm-6">
+        <input type="email" class="form-control" id="editEmail"  name="editEmail">
+          <span class="help-block"></span>
+      </div>
+
+      <label class="sr-only" for="editPosition">Position:</label>
+      <div class="col-sm-6">          
+        <select class="form-control" id="editPosition" name="editPosition">
+        <option>Front End Developer</option>
+        <option>Back End Developer</option>
+        <option>Full Stack Developer</option>
+    
+      </select>
+      <span class="help-block"></span>
+      </div>
+
+    </div>
+
+     <div class="form-group">
+
+      <label class="sr-only" for="editDob">DOB:</label>
+      <div class="col-sm-6">
+        <input type="date" class="form-control" id="editDob" name="editDob">
+          <span class="help-block"></span>
+      </div>
+
+      <label class="sr-only" for="editGender">Gender:</label>
+      <div class="col-sm-6">          
+         <select class="form-control" id="editGender" name="editGender">
+            <option>Male</option>
+            <option>Female</option>
+           
+    
+      </select>
+      <span class="help-block"></span>
+      </div>
+
+    </div>
+
+        <button class="update-btn btn btn-default" type="submit">Update</button>
+        <button class="cancel-btn btn btn-default" type="button" onclick="closeModal('editModal')">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Query Builder in Modal Box -->
+
+    <div id="queryBuilder" class="modal">
+    <div class="modal-content">
+      <h3> Query Builder Modal Box </h3>
+        <div id="builder"></div>
+
+        <!-- <h2>JSON</h2>
+        <pre id="json"></pre> -->
+
+        <h2>SQL</h2>
+        <pre id="sql"></pre>
+
+       <button class="cancel-btn btn btn-default" type="button" onclick="closeModal('queryBuilder')">Cancel</button>
+        <button class="search-query-btn btn btn-default" type="button" onclick="showSearchResults()">Search</button>
+
+</div>
+      </div>
+</div> <!-- container -->
+
+<!-- Modal Box for the Alert Message -->
+ <div id="alertMsg" class="modal">
+    <div class="modal-content">
+          <p id="alertText"> </p>
+
+          <button class="ok-btn btn btn-default" type="button" onclick="closeModal('alertMsg')">OK</button>
+      </div>
+      </div>
+
+<footer>
+  <div class="footer">
+    <p>© 2025 Employee Database Solutions. All Rights Reserved.</p>
+  </div>
+</footer> 
+
+
+
+
+  <script src="js/commonFns.js"></script>
+  <script src="js/querybuilder.js"></script>
+  <script src="js/validateForm.js"></script>
+  <script>
+    
+  function renderTable(employees = loadData()) {
+     // const employees = loadData();
+      console.log(employees);
+      const tbody = document.querySelector("#empTable tbody");
+      tbody.innerHTML = "";
+
+      employees.forEach(emp => {
+  
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${emp.id}</td>
+          <td>${emp.firstname}</td>
+          <td>${emp.lastname}</td>
+          <td>${emp.title}</td>
+          <td>${emp.fullname}</td>
+          <td>${emp.email}</td>
+          <td>${emp.position}</td>
+          <td>${emp.dob}</td>
+          <td>${emp.age}</td>
+          <td>${emp.gender}</td>
+          <td class="edit-icon"><i class="fa-solid fa-pen-to-square" onclick="openModal('${emp.id}')"></i></td>
+          `;
+        tbody.appendChild(tr);
+      });
+    }
+
+     function openModal(empId) {
+        console.log("in open modal");
+      const employees = loadData();
+      const emp = employees.find(e => e.id === empId);
+      if (!emp) return;
+
+      // Fill form with employee data
+      document.getElementById("editId").value = emp.id;
+      document.getElementById("editTitle").value = emp.title;
+       document.getElementById("editFirstname").value = emp.firstname;
+        document.getElementById("editLastname").value = emp.lastname;
+      document.getElementById("editFullname").value = emp.fullname;
+      document.getElementById("editEmail").value = emp.email;
+      document.getElementById("editPosition").value = emp.position;
+       document.getElementById("editDob").value = emp.dob;
+       document.getElementById("editGender").value = emp.gender;
+      document.getElementById("currentEmpId").textContent = emp.id;
+
+      $(".form-group").removeClass("has-error has-success");
+        $(".help-block").text("");
+        $(".help-block").css("min-height","0px");
+      
+      document.getElementById("editModal").style.display = "block";
+    }
+
+      document.getElementById("editForm").onsubmit = function(e) {
+
+      e.preventDefault();
+          const id = document.getElementById("editId").value;
+          const title = document.getElementById("editTitle").value;
+          const firstname = document.getElementById("editFirstname").value;
+          const lastname = document.getElementById("editLastname").value;
+          const fullname =  document.getElementById("editFullname").value;
+          const email =  document.getElementById("editEmail").value;
+          const position = document.getElementById("editPosition").value;
+          const dob = document.getElementById("editDob").value;
+          const gender = document.getElementById("editGender").value ;
+          const age = calculate_age(dob);
+      
+          let validatedUpdate = validateForm("editFirstname","editLastname","editFullname","editEmail","editDob");
+
+          if(validatedUpdate) {
+      
+
+          let employees = loadData();
+          employees = employees.map(emp => 
+               emp.id === id ? { id, title, firstname, lastname, fullname, email, position, dob, age, gender } : emp
+          );
+
+          saveData(employees);
+          openAlertMsg("Employee Details has been Updated on the LocalStorage JSON Variable - employees");
+          renderTable();
+          closeModal("editModal");
+       }
+    };
+
+     function openQueryBuilder() {
+       document.getElementById("queryBuilder").style.display = "block";
+    }
+
+     // Convert SQL WHERE clause to JS expression
+    function sqlToJs(sql) {
+      
+     let updated = sql.replace(/"([^"]+)"/g, (match, p1) => `row.${p1}`);
+     console.log("Updated" + updated);
+      return updated
+        .replace(/\bAND\b/gi, "&&")
+        .replace(/\bOR\b/gi, "||")
+      //  .replace(/=([^=])/g, "==$1")  
+         .replace(/(?<![<>])=([^=])/g, "==$1") // = to ==
+        .replace(/<>/g, "!=");        // SQL not equal
+    }  
+     
+     function showSearchResults() {
+     
+         let sql = document.getElementById("sql").textContent.trim();
+         let jsCondition = sqlToJs(sql);
+      
+          let emp = loadData();
+          let filtered = emp.filter(row => {
+          return eval(jsCondition);
+          });
+          document.getElementById("queryBuilder").style.display = "none";
+          renderTable(filtered);
+       }
+
+       // Clear filter -> show all
+    function clearFilter() {
+      renderTable(loadData());
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

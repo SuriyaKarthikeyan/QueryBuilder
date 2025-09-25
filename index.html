@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Home Page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src='https://kit.fontawesome.com/a076d05399.js' crossorigin='anonymous'></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>                        
+      </button>
+      <a class="navbar-brand" href="#">
+        <img class="logo-img" src="images/logo-4.png" /> <span class="edb-logo-text">EDB</span>
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+    
+      <ul class="nav navbar-nav navbar-right">
+         <li class="active"><a href="index.html">Home</a></li>
+        <li><a href="employees.html" target="_blank">Employees List</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  
+<div class="container">
+  <h3> Enter Employee Details on the below Form!</h3>
+
+  <form id="userForm" class="form-horizontal emp-form">
+
+    <div class="form-group">
+
+      <label class="sr-only" for="firstname">First Name:</label>
+      <div class="col-sm-6">
+        <input type="text" class="form-control" id="firstname" placeholder="Enter First Name" name="firstname">
+         <span class="help-block"></span>
+      </div>
+
+       <label class="sr-only" for="lastname">Last Name:</label>
+       <div class="col-sm-6">          
+        <input type="text" class="form-control" id="lastname" placeholder="Enter Last Name" name="lastname">
+         <span class="help-block"></span>
+       </div>
+
+    </div>
+
+     <div class="form-group">
+
+      <label class="sr-only" for="title">Title:</label>
+      
+      <div class="col-sm-4">
+        
+      <select class="form-control" id="title" name="title">
+        <option>Mr.</option>
+        <option>Mrs.</option>
+        <option>Miss.</option>
+    
+      </select>
+      </div>
+
+      <label class="sr-only" for="fullname">Full Name:</label>
+      <div class="col-sm-8">          
+        <input type="text" class="form-control" id="fullname" placeholder="Enter Full Name" name="fullname">
+         <span class="help-block"></span>
+      </div>
+
+    </div>
+
+     <div class="form-group">
+
+      <label class="sr-only" for="email">Email:</label>
+      <div class="col-sm-6">
+        <input type="email" class="form-control" id="email" placeholder="Enter Email Address" name="email">
+         <span class="help-block"></span>
+      </div>
+
+      <label class="sr-only" for="position">Position:</label>
+      <div class="col-sm-6">          
+        <select class="form-control" id="position" name="position">
+        <option>Front End Developer</option>
+        <option>Back End Developer</option>
+        <option>Full Stack Developer</option>
+    
+      </select>
+      </div>
+
+    </div>
+
+     <div class="form-group">
+
+      <label class="sr-only" for="dob">DOB:</label>
+      <div class="col-sm-6">
+        <input type="date" class="form-control" id="dob" placeholder="Enter Date Of Birth" name="dob">
+         <span class="help-block"></span>
+      </div>
+
+      <label class="sr-only" for="gender">Gender:</label>
+      <div class="col-sm-6">          
+         <select class="form-control" id="gender" name="gender" disabled>
+            <option>Male</option>
+            <option>Female</option>
+      </select>
+      </div>
+
+    </div>
+
+  <div class="form-group">        
+      <div class="col-sm-10">
+        <button type="button" id="saveBtn" class="btn btn-default">Save</button>
+      </div>
+    </div>
+  </form>
+
+</div>
+
+<div id="alertMsg" class="modal">
+    <div class="modal-content">
+          <p id="alertText"> </p>
+
+          <button class="ok-btn btn btn-default" type="button" onclick="closeModal('alertMsg')">OK</button>
+      </div>
+      </div>
+
+
+<footer>
+  <div class="footer">
+    <p>© 2025 Employee Database Solutions. All Rights Reserved.</p>
+  </div>
+</footer>
+
+ <script src="js/commonFns.js"></script>
+ <script src="js/validateForm.js"></script>
+
+ <script>
+
+//Update Gender based on the Title that User Selects
+document.getElementById("title").onchange = () => {
+   const inputTitle = document.getElementById("title").value;
+   const inputGender = document.getElementById("gender");
+   if(inputTitle == "Mr.") {
+      inputGender.value = "Male";
+   }
+   else {
+      inputGender.value = "Female";
+   }
+};
+  
+document.getElementById("saveBtn").onclick = (e) => {
+      e.preventDefault();
+      let validated = validateForm("firstname","lastname","fullname","email","dob");
+
+      if(validated) {
+      const form = document.getElementById("userForm");
+      const formData = new FormData(form);
+
+      //Since the Gender dropdown is disabled, it cannot be get inside the formData. hence we manually append it inside formData.
+      const disabledSelect = document.querySelector("[name='gender']");
+      if (disabledSelect) {
+      formData.append("gender", disabledSelect.value);
+      }
+
+      console.log(form);
+      console.log(formData);
+
+      // Generate unique employee ID
+      function generateEmployeeId() {
+         return "EMP" + Date.now() + Math.floor(Math.random() * 1000);
+      }
+
+      // Convert FormData to Object
+      const obj = {};
+      formData.forEach((value, key) => {
+        obj[key] = value;
+       
+      });
+
+      // Add unique employee ID
+      obj.id = generateEmployeeId();
+
+      //Set Age on the local storage based on the DOB input
+      obj.age = calculate_age(obj.dob);
+
+       // Load existing employees, append new one
+      const employees = loadData();
+      employees.push(obj);
+
+      // Save back to localStorage
+      saveData(employees);
+
+      // Convert object to JSON
+      const jsonData = JSON.stringify(employees, null, 2);
+      console.log("JSON Data:", jsonData);
+      
+    
+      openAlertMsg("Your Data has been saved to the LocalStorage JSON Variable employees!");
+      }
+    };
+
+
+
+  </script>
+
+</body>
+</html>
